@@ -1,0 +1,1616 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Hannah Chukwu — Engineer & Squash Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=JetBrains+Mono:wght@400;500;600&family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    /* Tech mode (default) */
+    --bg:        #F2EDE4;
+    --bg-2:      #ECE6DA;
+    --ink:       #1C1A17;
+    --ink-2:     #3A372F;
+    --muted:     #6E6A60;
+    --rule:      #D9D2C2;
+    --rule-soft: #E4DECF;
+    --accent:    #B8410C;
+    --accent-ink:#8A2E06;
+
+    --serif: "Newsreader", "Source Serif Pro", Georgia, serif;
+    --mono:  "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans:  "Geist", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    --maxw: 1100px;
+    --pad:  clamp(20px, 4vw, 48px);
+  }
+
+  /* Squash mode — same warm system, deeper ink, court-green accent feel via accent shift */
+  body.mode-squash {
+    --bg:        #ECE6DA;
+    --bg-2:      #E1D9C7;
+    --ink:       #14140F;
+    --ink-2:     #2E2D26;
+    --muted:     #6B695F;
+    --rule:      #CFC7B4;
+    --rule-soft: #D9D2C2;
+    --accent:    #B8410C;     /* keep burnt orange as the through-line */
+    --accent-ink:#7A2705;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    transition: background .6s ease, color .6s ease;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  ::selection { background: var(--accent); color: var(--bg); }
+
+  .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 var(--pad); }
+  section { padding: clamp(72px, 11vw, 140px) 0; border-top: 1px solid var(--rule-soft); position: relative; }
+  section:first-of-type { border-top: 0; }
+
+  /* ============== NAV + MODE TOGGLE ============== */
+  .nav {
+    position: sticky; top: 0; z-index: 50;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    background: color-mix(in oklab, var(--bg) 82%, transparent);
+    border-bottom: 1px solid transparent;
+    transition: border-color .25s ease, background .6s ease;
+  }
+  .nav.is-stuck { border-bottom-color: var(--rule-soft); }
+  .nav-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 16px;
+    height: 68px;
+  }
+  .mark {
+    font-family: var(--serif);
+    font-weight: 500;
+    font-size: 18px;
+    letter-spacing: -0.01em;
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .mark .dot { color: var(--accent); }
+
+  .mode-toggle {
+    position: relative;
+    display: inline-flex;
+    background: var(--bg-2);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 4px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    user-select: none;
+  }
+  .mode-toggle button {
+    position: relative; z-index: 2;
+    background: transparent;
+    border: 0;
+    color: var(--muted);
+    padding: 8px 16px;
+    cursor: pointer;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    transition: color .35s ease;
+    display: inline-flex; align-items: center; gap: 7px;
+  }
+  .mode-toggle button.active { color: var(--bg); }
+  .mode-toggle button .icon {
+    width: 11px; height: 11px;
+    display: inline-block;
+  }
+  .mode-toggle .pill {
+    position: absolute; z-index: 1;
+    top: 4px; bottom: 4px;
+    left: 4px;
+    background: var(--ink);
+    border-radius: 999px;
+    transition: transform .45s cubic-bezier(.65,.05,.36,1), width .45s cubic-bezier(.65,.05,.36,1), background .6s ease;
+  }
+  body.mode-squash .mode-toggle .pill { background: var(--accent); }
+
+  .nav-links {
+    display: flex; gap: 24px;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    color: var(--ink-2);
+  }
+  .nav-links a { position: relative; padding: 4px 0; }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-links a::before {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -2px;
+    height: 1px; background: var(--accent); transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform .25s ease;
+  }
+  .nav-links a:hover::before { transform: scaleX(1); }
+
+  @media (max-width: 760px) {
+    .nav-links { display: none; }
+    .nav-inner { height: 60px; }
+    .mode-toggle button { padding: 6px 12px; font-size: 10px; }
+  }
+
+  /* ============== Eyebrow / titles ============== */
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .eyebrow .num { color: var(--accent); }
+  .eyebrow::after {
+    content: ""; flex: 1; height: 1px; background: var(--rule);
+    max-width: 120px;
+  }
+
+  .section-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(32px, 4.4vw, 52px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 18px 0 0;
+    text-wrap: pretty;
+  }
+  .section-title em {
+    font-style: italic;
+    color: var(--accent);
+    font-weight: 400;
+  }
+
+  /* ============== HERO (shared) ============== */
+  .hero {
+    padding-top: clamp(72px, 12vw, 140px);
+    padding-bottom: clamp(96px, 14vw, 180px);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: inline-flex; align-items: center; gap: 10px;
+  }
+  .hero-eyebrow .pulse {
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 0 0 color-mix(in oklab, var(--accent) 50%, transparent);
+    animation: pulse 2.4s ease-out infinite;
+  }
+  @keyframes pulse {
+    0%   { box-shadow: 0 0 0 0   color-mix(in oklab, var(--accent) 50%, transparent); }
+    70%  { box-shadow: 0 0 0 10px transparent; }
+    100% { box-shadow: 0 0 0 0   transparent; }
+  }
+  .hero-name {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(48px, 8.2vw, 116px);
+    line-height: 0.96;
+    letter-spacing: -0.035em;
+    margin: 22px 0 0;
+    text-wrap: balance;
+  }
+  .hero-name .amp { font-style: italic; color: var(--accent); font-weight: 400; }
+  .hero-tag {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(22px, 2.8vw, 32px);
+    line-height: 1.3;
+    color: var(--ink-2);
+    margin: 28px 0 0;
+    max-width: 26ch;
+    text-wrap: balance;
+  }
+  .hero-bio {
+    margin: 32px 0 0;
+    max-width: 56ch;
+    color: var(--ink-2);
+    font-size: 17px;
+    line-height: 1.65;
+  }
+  .hero-cta {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    margin: 40px 0 0;
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 12px 18px;
+    border-radius: 999px;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--bg);
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: transform .2s ease, background .2s ease, color .2s ease, border-color .2s ease;
+  }
+  .btn:hover { transform: translateY(-1px); background: var(--accent); border-color: var(--accent); color: #fff; }
+  .btn.ghost { background: transparent; color: var(--ink); }
+  .btn.ghost:hover { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .btn .arrow { transition: transform .2s ease; }
+  .btn:hover .arrow { transform: translate(2px, -2px); }
+
+  .hero-meta {
+    margin-top: 64px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    border-top: 1px solid var(--rule-soft);
+    padding-top: 28px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .hero-meta dt { letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px; }
+  .hero-meta dd { margin: 0; color: var(--ink); font-size: 13px; }
+  @media (max-width: 720px) { .hero-meta { grid-template-columns: 1fr 1fr; } }
+
+  /* ============== KINETIC HEADLINE (squash mode) ============== */
+  .kinetic-row {
+    display: flex; align-items: baseline; flex-wrap: wrap;
+    gap: 0.18em;
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(48px, 8.2vw, 116px);
+    line-height: 0.96;
+    letter-spacing: -0.035em;
+  }
+  .kinetic-row .word { display: inline-block; }
+  .kinetic-row .word .ch {
+    display: inline-block;
+    transform: translateY(110%);
+    opacity: 0;
+    animation: chRise .7s cubic-bezier(.2,.8,.2,1) forwards;
+  }
+  @keyframes chRise {
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  /* ============== MARQUEE (athletic ticker) ============== */
+  .marquee {
+    overflow: hidden;
+    border-block: 1px solid var(--rule);
+    background: var(--bg-2);
+    padding: 14px 0;
+    margin-top: 56px;
+  }
+  .marquee-track {
+    display: flex; gap: 48px;
+    width: max-content;
+    animation: scrollx 38s linear infinite;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: clamp(22px, 3vw, 38px);
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .marquee-track .star {
+    color: var(--accent);
+    font-style: normal;
+    font-family: var(--mono);
+    font-size: 0.7em;
+    align-self: center;
+  }
+  @keyframes scrollx {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ============== STATS BAR ============== */
+  .stats {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+  .stat {
+    background: var(--bg);
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .stat-num {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(40px, 6vw, 72px);
+    line-height: 1;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    display: flex; align-items: baseline; gap: 6px;
+  }
+  .stat-num .unit {
+    font-family: var(--mono);
+    font-size: 0.32em;
+    color: var(--accent);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 14px;
+  }
+  @media (max-width: 720px) {
+    .stats { grid-template-columns: 1fr 1fr; }
+  }
+
+  /* ============== Project rows / experience timeline / skills (shared base) ============== */
+  .projects-grid, .timeline { margin-top: 56px; display: grid; gap: 0; }
+  .project {
+    display: grid;
+    grid-template-columns: 80px 1.1fr 1fr;
+    gap: 32px;
+    padding: 40px 0;
+    border-top: 1px solid var(--rule);
+    align-items: start;
+    transition: padding-left .35s ease;
+  }
+  .project:last-child { border-bottom: 1px solid var(--rule); }
+  .project:hover { padding-left: 8px; }
+  .project:hover .project-arrow { transform: translate(4px, -4px); color: var(--accent); }
+  .project:hover .project-title { color: var(--accent); }
+
+  .project-num {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    padding-top: 8px;
+  }
+  .project-head { padding-top: 4px; }
+  .project-role {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .project-title {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(28px, 3.2vw, 40px);
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin: 0;
+    transition: color .25s ease;
+    display: inline-flex; align-items: baseline; gap: 14px;
+    text-wrap: balance;
+  }
+  .project-title .project-arrow {
+    font-family: var(--mono);
+    font-size: 18px;
+    color: var(--muted);
+    transition: transform .25s ease, color .25s ease;
+  }
+  .project-link {
+    display: inline-block;
+    margin-top: 14px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--accent);
+    border-bottom: 1px solid color-mix(in oklab, var(--accent) 40%, transparent);
+    padding-bottom: 1px;
+  }
+  .project-link:hover { border-bottom-color: var(--accent); }
+
+  .project-body p {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: 16px;
+    line-height: 1.65;
+    max-width: 50ch;
+  }
+  .project-bullets {
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--ink-2);
+  }
+  .project-bullets li {
+    position: relative;
+    padding-left: 16px;
+    line-height: 1.55;
+  }
+  .project-bullets li::before {
+    content: "—";
+    position: absolute; left: 0; top: 0;
+    color: var(--accent);
+    font-family: var(--mono);
+  }
+  .stack {
+    display: flex; flex-wrap: wrap; gap: 6px;
+    margin-top: 22px;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.02em;
+    color: var(--ink-2);
+    padding: 4px 10px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--bg-2) 60%, transparent);
+    white-space: nowrap;
+    transition: background .25s, color .25s, border-color .25s;
+  }
+  .tag:hover { color: var(--accent); border-color: var(--accent); }
+  .partners {
+    margin-top: 18px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .partners strong { color: var(--ink-2); font-weight: 500; }
+
+  @media (max-width: 820px) {
+    .project { grid-template-columns: 1fr; gap: 16px; padding: 32px 0; }
+    .project-num { padding-top: 0; }
+  }
+
+  /* ============== Timeline ============== */
+  .role {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+    padding: 28px 0;
+    border-top: 1px solid var(--rule);
+    align-items: start;
+  }
+  .role:last-child { border-bottom: 1px solid var(--rule); }
+  .role-when {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    padding-top: 6px;
+  }
+  .role-title {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    margin: 0;
+  }
+  .role-org {
+    font-family: var(--sans);
+    font-size: 14px;
+    color: var(--accent-ink);
+    margin: 4px 0 10px;
+  }
+  .role-desc {
+    margin: 0;
+    color: var(--ink-2);
+    font-size: 14.5px;
+    line-height: 1.6;
+    max-width: 60ch;
+  }
+  @media (max-width: 720px) { .role { grid-template-columns: 1fr; gap: 8px; } }
+
+  /* ============== Skills grid ============== */
+  .skills-grid {
+    margin-top: 56px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+  .skill-group {
+    background: var(--bg);
+    padding: 28px 28px 32px;
+  }
+  .skill-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 18px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .skill-label .num { color: var(--accent); }
+  .skill-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill-list .tag { background: transparent; }
+  @media (max-width: 720px) { .skills-grid { grid-template-columns: 1fr; } }
+
+  /* ============== ACHIEVEMENTS (squash) ============== */
+  .achievements {
+    margin-top: 56px;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .ach {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    align-items: baseline;
+    gap: 32px;
+    padding: 22px 0;
+    border-top: 1px solid var(--rule);
+    transition: padding-left .35s ease, color .25s ease;
+  }
+  .ach:last-child { border-bottom: 1px solid var(--rule); }
+  .ach:hover { padding-left: 8px; color: var(--accent); }
+  .ach-year {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
+  .ach-title {
+    font-family: var(--serif);
+    font-size: clamp(20px, 2.4vw, 28px);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    font-weight: 400;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .ach-title em { font-style: italic; color: var(--accent); }
+  .ach-meta {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-align: right;
+  }
+  @media (max-width: 720px) {
+    .ach { grid-template-columns: 60px 1fr; gap: 16px; }
+    .ach-meta { grid-column: 2 / 3; text-align: left; margin-top: 4px; }
+  }
+
+  /* ============== PHOTO GALLERY (squash) ============== */
+  .gallery {
+    margin-top: 56px;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-auto-rows: 120px;
+    gap: 12px;
+  }
+  .photo {
+    background: var(--bg-2);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    position: relative;
+    overflow: hidden;
+    transition: transform .35s ease, border-color .35s ease;
+  }
+  .photo:hover { transform: translateY(-2px); border-color: var(--accent); }
+  .photo .placeholder {
+    position: absolute; inset: 0;
+    background:
+      repeating-linear-gradient(
+        135deg,
+        color-mix(in oklab, var(--accent) 8%, transparent) 0 1px,
+        transparent 1px 14px
+      ),
+      var(--bg-2);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 6px;
+    text-align: center;
+    padding: 12px;
+  }
+  .photo .ph-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .photo .ph-cap {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 14px;
+    color: var(--ink-2);
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  .photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  /* Gallery layout — varied tiles */
+  .photo.p-1 { grid-column: span 3; grid-row: span 2; }
+  .photo.p-2 { grid-column: span 3; grid-row: span 1; }
+  .photo.p-3 { grid-column: span 2; grid-row: span 1; }
+  .photo.p-4 { grid-column: span 2; grid-row: span 2; }
+  .photo.p-5 { grid-column: span 2; grid-row: span 1; }
+  .photo.p-6 { grid-column: span 2; grid-row: span 1; }
+  .photo.p-7 { grid-column: span 4; grid-row: span 1; }
+  @media (max-width: 720px) {
+    .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 140px; }
+    .photo.p-1, .photo.p-2, .photo.p-3, .photo.p-4, .photo.p-5, .photo.p-6, .photo.p-7 {
+      grid-column: span 1; grid-row: span 1;
+    }
+    .photo.p-1 { grid-column: span 2; grid-row: span 2; }
+  }
+
+  /* ============== CONTACT ============== */
+  .contact-inner {
+    margin-top: 40px;
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 60px;
+    align-items: end;
+  }
+  .contact-lead {
+    font-family: var(--serif);
+    font-size: clamp(28px, 3.6vw, 44px);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    font-weight: 400;
+    margin: 0;
+    text-wrap: balance;
+  }
+  .contact-lead em { font-style: italic; color: var(--accent); }
+  .contact-list {
+    list-style: none; padding: 0; margin: 0;
+    display: grid; gap: 14px;
+  }
+  .contact-list li {
+    display: grid;
+    grid-template-columns: 90px 1fr;
+    gap: 16px;
+    padding: 14px 0;
+    border-top: 1px solid var(--rule);
+    align-items: baseline;
+  }
+  .contact-list li:last-child { border-bottom: 1px solid var(--rule); }
+  .contact-list .k {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .contact-list .v a {
+    font-family: var(--serif);
+    font-size: 18px;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 1px;
+    transition: color .2s, border-color .2s;
+  }
+  .contact-list .v a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+  @media (max-width: 720px) { .contact-inner { grid-template-columns: 1fr; gap: 32px; } }
+
+  /* ============== Footer ============== */
+  footer {
+    padding: 32px 0 40px;
+    border-top: 1px solid var(--rule-soft);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+  }
+  .foot-inner {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+
+  /* ============== Reveal animations ============== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .8s ease, transform .8s ease;
+  }
+  .reveal.in { opacity: 1; transform: none; }
+  .reveal.d1 { transition-delay: .08s; }
+  .reveal.d2 { transition-delay: .16s; }
+  .reveal.d3 { transition-delay: .24s; }
+  .reveal.d4 { transition-delay: .32s; }
+  .reveal.d5 { transition-delay: .40s; }
+  .reveal.d6 { transition-delay: .48s; }
+
+  /* ============== Mode crossfade ============== */
+  .mode-view {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity .5s ease, transform .5s ease;
+    will-change: opacity, transform;
+  }
+  .mode-view.active {
+    opacity: 1;
+    transform: none;
+  }
+  .mode-view:not(.active) {
+    display: none;
+  }
+
+  /* Court-line decoration on hero (squash) */
+  .hero-court-lines {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .6s ease;
+  }
+  body.mode-squash .hero-court-lines { opacity: 1; }
+  .hero-court-lines svg { width: 100%; height: 100%; }
+
+  /* Big serial number behind hero */
+  .hero-back-num {
+    position: absolute;
+    right: -20px;
+    top: 30px;
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 300;
+    font-size: clamp(160px, 28vw, 360px);
+    line-height: 0.85;
+    color: color-mix(in oklab, var(--accent) 12%, transparent);
+    pointer-events: none;
+    letter-spacing: -0.05em;
+    user-select: none;
+    z-index: 0;
+  }
+  .hero .wrap { position: relative; z-index: 1; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .marquee-track { animation: none; }
+    .kinetic-row .word .ch { transform: none; opacity: 1; animation: none; }
+    .pulse, .hero-eyebrow .pulse { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body class="mode-tech">
+
+<!-- ============== NAV ============== -->
+<nav class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="mark">Hannah Chukwu<span class="dot">.</span></a>
+
+    <div class="mode-toggle" id="modeToggle" role="tablist" aria-label="Site mode">
+      <span class="pill" id="modePill"></span>
+      <button type="button" class="active" data-mode="tech" role="tab" aria-selected="true">
+        <svg class="icon" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M4 3 L1 6 L4 9 M8 3 L11 6 L8 9" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Engineer
+      </button>
+      <button type="button" data-mode="squash" role="tab" aria-selected="false">
+        <svg class="icon" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4">
+          <circle cx="4.5" cy="7.5" r="2.5"/>
+          <path d="M6 6 L10.5 1.5" stroke-linecap="round"/>
+        </svg>
+        Squash
+      </button>
+    </div>
+
+    <div class="nav-links" id="navLinks">
+      <!-- populated by JS based on mode -->
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+
+<!-- ================================================================ -->
+<!-- ============           TECH / ENGINEER MODE           ========== -->
+<!-- ================================================================ -->
+<div class="mode-view active" id="view-tech">
+
+  <section class="hero" data-screen-label="01 Hero (Tech)">
+    <div class="hero-back-num" aria-hidden="true">26</div>
+    <div class="wrap">
+      <div class="hero-eyebrow reveal"><span class="pulse"></span> Available for SWE roles &middot; Summer 2026</div>
+      <h1 class="hero-name reveal d1">
+        Hannah <span class="amp">&amp;</span><br />Chinyere Chukwu
+      </h1>
+      <p class="hero-tag reveal d2">Building things<br />that actually ship.</p>
+      <p class="hero-bio reveal d3">
+        Full-stack engineer and AI developer based in Hartford, CT. Finishing my
+        B.A. in Computer Science at Trinity College (May 2026), shipping production
+        apps used by real users, and researching privacy-preserving health data at
+        Mount Sinai. Division I squash captain &amp; two-time national champion on
+        the side.
+      </p>
+      <div class="hero-cta reveal d4">
+        <a class="btn" href="#work">View work <span class="arrow">↗</span></a>
+        <a class="btn ghost" href="/cdn-cgi/l/email-protection#1f777c6a74686a5f6b6d76717c707373317a7b6a">Email <span class="arrow">↗</span></a>
+        <a class="btn ghost" href="https://github.com/" target="_blank" rel="noopener">GitHub <span class="arrow">↗</span></a>
+      </div>
+
+      <dl class="hero-meta reveal d5">
+        <div><dt>Based</dt><dd>Hartford, CT</dd></div>
+        <div><dt>Studying</dt><dd>B.A. CS, Trinity College</dd></div>
+        <div><dt>Graduating</dt><dd>May 2026</dd></div>
+        <div><dt>Phone</dt><dd>959&middot;221&middot;8527</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="work" data-screen-label="02 Work">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="eyebrow"><span class="num">01</span> Selected Work</div>
+        <h2 class="section-title">Three projects, <em>two live</em>, one shipped to a hospital.</h2>
+      </div>
+
+      <div class="projects-grid">
+
+        <article class="project reveal">
+          <div class="project-num">P / 01</div>
+          <div class="project-head">
+            <div class="project-role">Full-Stack Developer · 2025 · Washington, D.C.</div>
+            <h3 class="project-title">
+              Paige Careers
+              <span class="project-arrow">↗</span>
+            </h3>
+            <a class="project-link" href="https://paigecareers.com" target="_blank" rel="noopener">paigecareers.com →</a>
+          </div>
+          <div class="project-body">
+            <p>
+              A responsive React web app deployed on Heroku that uses AI to
+              generate and tailor resumes. Live in production, used by job-seekers
+              writing applications today.
+            </p>
+            <ul class="project-bullets">
+              <li>Designed and implemented the full stack — React frontend, JS/SQL backend</li>
+              <li>Integrated LLM prompting against a structured resume schema</li>
+              <li>Maintained clean architecture and documentation across collaborative GitHub workflow</li>
+            </ul>
+            <div class="stack">
+              <span class="tag">React</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">SQL</span>
+              <span class="tag">HTML / CSS</span>
+              <span class="tag">Heroku</span>
+              <span class="tag">GitHub</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-num">P / 02</div>
+          <div class="project-head">
+            <div class="project-role">Co-founder · Developer</div>
+            <h3 class="project-title">
+              AceMyExam
+              <span class="project-arrow">↗</span>
+            </h3>
+            <a class="project-link" href="https://acemyexam.app" target="_blank" rel="noopener">acemyexam.app →</a>
+          </div>
+          <div class="project-body">
+            <p>
+              An AI tutor for kids ages 8–17 preparing for ERB, SSAT, ISEE, and SAT.
+              Adapts the Harkness Method to one-on-one tutoring at scale, with the
+              engagement loops kids actually keep coming back to.
+            </p>
+            <ul class="project-bullets">
+              <li>Streaks, XP, and progress tracking that retain students across weeks</li>
+              <li>FERPA-compliant data handling for K–12 student records</li>
+              <li>LLM tutor architected around Socratic dialogue, not Q&amp;A</li>
+            </ul>
+            <div class="stack">
+              <span class="tag">Next.js</span>
+              <span class="tag">React</span>
+              <span class="tag">LLM / AI</span>
+              <span class="tag">FERPA</span>
+            </div>
+            <div class="partners">
+              <strong>Partners</strong> &nbsp;Trinity College &nbsp;·&nbsp; SquashBridge &nbsp;·&nbsp; AJL Academy
+            </div>
+          </div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-num">P / 03</div>
+          <div class="project-head">
+            <div class="project-role">CS Research Intern · 2024 · New York, NY</div>
+            <h3 class="project-title">
+              Mount Sinai Pipeline
+            </h3>
+            <div class="project-link" style="cursor:default; border-bottom:none; color:var(--muted);">Internal · research</div>
+          </div>
+          <div class="project-body">
+            <p>
+              An automated patient data pipeline for clinical research at Mount Sinai
+              Hospital — Python ingestion that cleans, organizes and structures
+              incoming data into secure patient folders, plus a HIPAA-compliant mobile
+              collection layer and an exploration of privacy-preserving 3D facial modeling.
+            </p>
+            <ul class="project-bullets">
+              <li>Python pipeline automating ingestion, cleaning and structured storage of patient data</li>
+              <li>HIPAA-compliant MyDataHelps app patients could download and run on their own phones</li>
+              <li>Tested FLAME 3D facial modeling to replicate expressions while preserving patient privacy</li>
+              <li>Trained Mount Sinai researchers in Python fundamentals for behavioral data analysis</li>
+            </ul>
+            <div class="stack">
+              <span class="tag">Python</span>
+              <span class="tag">Pandas</span>
+              <span class="tag">PyTorch</span>
+              <span class="tag">MyDataHelps</span>
+              <span class="tag">HIPAA</span>
+              <span class="tag">FLAME</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" data-screen-label="03 Experience (Tech)">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="eyebrow"><span class="num">02</span> Experience</div>
+        <h2 class="section-title">Where I've <em>worked</em>.</h2>
+      </div>
+
+      <div class="timeline">
+        <div class="role reveal">
+          <div class="role-when">2025</div>
+          <div>
+            <h3 class="role-title">Full Stack Software Developer</h3>
+            <div class="role-org">Paige Careers · Washington, D.C.</div>
+            <p class="role-desc">
+              Designed and built a responsive React web app deployed on Heroku that
+              uses AI to generate and tailor resumes. Implemented the full stack —
+              JavaScript, SQL, HTML, CSS — and used GitHub for collaborative
+              development with clean architecture and documentation.
+            </p>
+          </div>
+        </div>
+
+        <div class="role reveal">
+          <div class="role-when">2025</div>
+          <div>
+            <h3 class="role-title">Computer Science Research Intern</h3>
+            <div class="role-org">Mount Sinai Hospital · New York, NY</div>
+            <p class="role-desc">
+              Developed Python pipelines to process and organize behavioral research
+              data, built systems supporting research analysis and secure data
+              organization, and trained researchers in Python programming for data
+              analysis.
+            </p>
+          </div>
+        </div>
+
+        <div class="role reveal">
+          <div class="role-when">2025</div>
+          <div>
+            <h3 class="role-title">Teaching Assistant — CPSC 110</h3>
+            <div class="role-org">Trinity College · Hartford, CT</div>
+            <p class="role-desc">
+              Assist the professor in teaching CPSC 110, an introductory Python
+              programming course covering foundational coding concepts and
+              problem-solving. Lead weekly office hours for debugging, assignments,
+              and exam prep.
+            </p>
+          </div>
+        </div>
+
+        <div class="role reveal">
+          <div class="role-when">2021</div>
+          <div>
+            <h3 class="role-title">Social Media Manager</h3>
+            <div class="role-org">BorgWarner · Oroszlány, Hungary</div>
+            <p class="role-desc">
+              Managed company social platforms and created content to grow brand
+              visibility. Developed and scheduled digital campaigns and analyzed
+              engagement metrics to improve reach &mdash; lifting engagement 20%
+              across the seasonal cycle.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" data-screen-label="04 Skills">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="eyebrow"><span class="num">03</span> Toolkit</div>
+        <h2 class="section-title">What I <em>build with</em>.</h2>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-group reveal">
+          <div class="skill-label"><span class="num">+</span> Languages</div>
+          <div class="skill-list">
+            <span class="tag">Python</span>
+            <span class="tag">JavaScript</span>
+            <span class="tag">Java</span>
+            <span class="tag">C</span>
+            <span class="tag">SQL</span>
+            <span class="tag">HTML / CSS</span>
+            <span class="tag">x86 Assembly</span>
+          </div>
+        </div>
+
+        <div class="skill-group reveal d1">
+          <div class="skill-label"><span class="num">+</span> Frameworks &amp; Libraries</div>
+          <div class="skill-list">
+            <span class="tag">React</span>
+            <span class="tag">Next.js</span>
+            <span class="tag">PyTorch</span>
+            <span class="tag">NumPy</span>
+            <span class="tag">Pandas</span>
+          </div>
+        </div>
+
+        <div class="skill-group reveal">
+          <div class="skill-label"><span class="num">+</span> Tools &amp; Environments</div>
+          <div class="skill-list">
+            <span class="tag">Git</span>
+            <span class="tag">GitHub</span>
+            <span class="tag">Linux</span>
+            <span class="tag">Heroku</span>
+            <span class="tag">Jupyter</span>
+            <span class="tag">Google Colab</span>
+            <span class="tag">VS Code</span>
+            <span class="tag">PyCharm</span>
+            <span class="tag">IntelliJ IDEA</span>
+            <span class="tag">Eclipse</span>
+          </div>
+        </div>
+
+        <div class="skill-group reveal d1">
+          <div class="skill-label"><span class="num">+</span> Coursework</div>
+          <div class="skill-list">
+            <span class="tag">Data Structures &amp; Algorithms</span>
+            <span class="tag">Software Engineering</span>
+            <span class="tag">Software Design</span>
+            <span class="tag">Computer Systems</span>
+            <span class="tag">Deep Learning</span>
+            <span class="tag">Computer Security</span>
+            <span class="tag">Database Fundamentals</span>
+            <span class="tag">Math Foundations of CS</span>
+            <span class="tag">Calculus I &amp; II</span>
+          </div>
+        </div>
+
+        <div class="skill-group reveal" style="grid-column: 1 / -1;">
+          <div class="skill-label"><span class="num">+</span> Leadership &amp; Activities</div>
+          <div class="skill-list">
+            <span class="tag">Trinity Women's Squash — Captain (2024–Present)</span>
+            <span class="tag">2× CSA National Champions</span>
+            <span class="tag">4× First Team All-American</span>
+            <span class="tag">CS Club Member (2022–Present)</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" data-screen-label="05 Contact (Tech)">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="eyebrow"><span class="num">04</span> Contact</div>
+      </div>
+
+      <div class="contact-inner">
+        <p class="contact-lead reveal">
+          Got something <em>worth shipping</em>?<br />
+          Let's talk.
+        </p>
+
+        <ul class="contact-list reveal d1">
+          <li><span class="k">Email</span><span class="v"><a href="/cdn-cgi/l/email-protection#305853455b4745704442595e535f5c5c1e555445"><span class="__cf_email__" data-cfemail="274f44524c50526753554e4944484b4b09424352">[email&#160;protected]</span></a></span></li>
+          <li><span class="k">Phone</span><span class="v" style="font-family:var(--serif); font-size:18px;">(959) 221-8527</span></li>
+          <li><span class="k">LinkedIn</span><span class="v"><a href="https://www.linkedin.com/" target="_blank" rel="noopener">linkedin.com/in/hannah-chukwu</a></span></li>
+          <li><span class="k">GitHub</span><span class="v"><a href="https://github.com/" target="_blank" rel="noopener">github.com/hannahchukwu</a></span></li>
+          <li><span class="k">Based</span><span class="v" style="font-family:var(--serif); font-size:18px;">Hartford, CT</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ================================================================ -->
+<!-- ============            SQUASH MODE                  =========== -->
+<!-- ================================================================ -->
+<div class="mode-view" id="view-squash">
+
+  <section class="hero" data-screen-label="01 Hero (Squash)">
+    <div class="hero-court-lines" aria-hidden="true">
+      <svg viewBox="0 0 1200 600" preserveAspectRatio="none">
+        <g stroke="currentColor" stroke-width="1" fill="none" opacity="0.18" style="color: var(--accent)">
+          <line x1="0" y1="180" x2="1200" y2="180"/>
+          <line x1="0" y1="420" x2="1200" y2="420"/>
+          <line x1="600" y1="180" x2="600" y2="600"/>
+          <rect x="430" y="180" width="340" height="120" />
+        </g>
+      </svg>
+    </div>
+    <div class="hero-back-num" aria-hidden="true">83</div>
+    <div class="wrap">
+      <div class="hero-eyebrow reveal"><span class="pulse"></span> Open to Coaching &amp; Pro roles &middot; Year-round</div>
+
+      <h1 class="hero-name reveal d1" id="kineticName">
+        <span class="amp">&amp;</span> Hannah Chukwu
+      </h1>
+
+      <p class="hero-tag reveal d2">Eight-time national champion.<br /><em style="color:var(--accent)">Career-high PSA #83.</em></p>
+      <p class="hero-bio reveal d3">
+        Professional squash player and coach. Eight-time Hungarian National Champion,
+        former PSA World #83, captain of the Trinity College Women's Squash team, and
+        a contributor to two CSA National Championship teams. I coach juniors and
+        adults at private clubs &mdash; structured, intense, and built around the
+        details that move a player forward.
+      </p>
+      <div class="hero-cta reveal d4">
+        <a class="btn" href="#achievements">Achievements <span class="arrow">↗</span></a>
+        <a class="btn ghost" href="#coaching">Coaching <span class="arrow">↗</span></a>
+        <a class="btn ghost" href="/cdn-cgi/l/email-protection#bfdcd7cad4c8cad7ded1d1ded78f888f88ffd8d2ded6d391dcd0d2">Email <span class="arrow">↗</span></a>
+      </div>
+
+      <dl class="hero-meta reveal d5">
+        <div><dt>PSA Career-High</dt><dd>World #83</dd></div>
+        <div><dt>National Titles</dt><dd>8× Hungarian Champion</dd></div>
+        <div><dt>Languages</dt><dd>Hungarian · English</dd></div>
+        <div><dt>Based</dt><dd>Hartford, CT</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- Marquee ticker -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>PSA #83</span><span class="star">●</span>
+      <span>8× Hungarian National Champion</span><span class="star">●</span>
+      <span>4× First Team All-American</span><span class="star">●</span>
+      <span>2× CSA National Champion</span><span class="star">●</span>
+      <span>Division II European Team Championship — 2nd Place</span><span class="star">●</span>
+      <span>2025 Price-Bullington Invitational Winner</span><span class="star">●</span>
+      <span>U13–U19 European Ranking Leader</span><span class="star">●</span>
+      <!-- duplicate for seamless loop -->
+      <span>PSA #83</span><span class="star">●</span>
+      <span>8× Hungarian National Champion</span><span class="star">●</span>
+      <span>4× First Team All-American</span><span class="star">●</span>
+      <span>2× CSA National Champion</span><span class="star">●</span>
+      <span>Division II European Team Championship — 2nd Place</span><span class="star">●</span>
+      <span>2025 Price-Bullington Invitational Winner</span><span class="star">●</span>
+      <span>U13–U19 European Ranking Leader</span><span class="star">●</span>
+    </div>
+  </div>
+
+  <!-- Stats / numbers -->
+  <section data-screen-label="02 By the Numbers">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="eyebrow"><span class="num">01</span> By the Numbers</div>
+        <h2 class="section-title">A career, in <em>digits</em>.</h2>
+      </div>
+
+      <div class="stats">
+        <div class="stat reveal">
+          <div class="stat-num">#83 <span class="unit">PSA</span></div>
+          <div class="stat-label">Career-High World Ranking</div>
+        </div>
+        <div class="stat reveal d1">
+          <div class="stat-num">8<span class="unit">×</span></div>
+          <div class="stat-label">Hungarian National Champion</div>
+        </div>
+        <div class="stat reveal d2">
+          <div class="stat-num">4<span class="unit">×</span></div>
+          <div class="stat-label">First Team All-American</div>
+        </div>
+        <div class="stat reveal d3">
+          <div class="stat-num">2<span class="unit">×</span></div>
+          <div class="stat-label">CSA National Champion</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Photo gallery -->
+  <section data-screen-label="03 Gallery">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="eyebrow"><span class="num">02</span> On Court</div>
+        <h2 class="section-title">In <em>motion</em>.</h2>
+        <p style="font-family:var(--mono); font-size:11px; color:var(--muted); letter-spacing:0.04em; text-transform:uppercase; margin-top:14px;">
+          Photos to drop in — you'll send them next.
+        </p>
+      </div>
+
+      <div class="gallery reveal d1">
+        <div class="photo p-1">
+          <div class="placeholder">
+            <div class="ph-label">01 · Hero</div>
+            <div class="ph-cap">Match action — landscape, full bleed</div>
+          </div>
+        </div>
+        <div class="photo p-2">
+          <div class="placeholder">
+            <div class="ph-label">02</div>
+            <div class="ph-cap">Trophy or podium moment</div>
+          </div>
+        </div>
+        <div class="photo p-3">
+          <div class="placeholder">
+            <div class="ph-label">03</div>
+            <div class="ph-cap">Team / Trinity squad</div>
+          </div>
+        </div>
+        <div class="photo p-4">
+          <div class="placeholder">
+            <div class="ph-label">04 · Portrait</div>
+            <div class="ph-cap">Vertical portrait shot</div>
+          </div>
+        </div>
+        <div class="photo p-5">
+          <div class="placeholder">
+            <div class="ph-label">05</div>
+            <div class="ph-cap">Coaching a junior</div>
+          </div>
+        </div>
+        <div class="photo p-6">
+          <div class="placeholder">
+            <div class="ph-label">06</div>
+            <div class="ph-cap">Hungary national team</div>
+          </div>
+        </div>
+        <div class="photo p-7">
+          <div class="placeholder">
+            <div class="ph-label">07 · Wide</div>
+            <div class="ph-cap">Court or stadium shot — wide</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Achievements -->
+  <section id="achievements" data-screen-label="04 Achievements">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="eyebrow"><span class="num">03</span> Achievements</div>
+        <h2 class="section-title">Titles, <em>rankings</em>, results.</h2>
+      </div>
+
+      <div class="achievements">
+        <div class="ach reveal">
+          <div class="ach-year">Career</div>
+          <h3 class="ach-title">PSA Career-High World Ranking — <em>#83</em></h3>
+          <div class="ach-meta">Professional Squash Association</div>
+        </div>
+
+        <div class="ach reveal">
+          <div class="ach-year">Career</div>
+          <h3 class="ach-title">8× <em>Hungarian National Champion</em></h3>
+          <div class="ach-meta">Magyar Squash Szövetség</div>
+        </div>
+
+        <div class="ach reveal">
+          <div class="ach-year">2022–25</div>
+          <h3 class="ach-title">4× <em>First Team All-American</em></h3>
+          <div class="ach-meta">Trinity College</div>
+        </div>
+
+        <div class="ach reveal">
+          <div class="ach-year">Career</div>
+          <h3 class="ach-title">2× <em>CSA National Team Champion</em></h3>
+          <div class="ach-meta">Trinity College</div>
+        </div>
+
+        <div class="ach reveal">
+          <div class="ach-year">—</div>
+          <h3 class="ach-title">Division II European Team Championship — <em>2nd Place</em></h3>
+          <div class="ach-meta">European Squash Federation</div>
+        </div>
+
+        <div class="ach reveal">
+          <div class="ach-year">2025</div>
+          <h3 class="ach-title">Winner — <em>Price-Bullington Invitational</em></h3>
+          <div class="ach-meta">Top 16 collegiate players invited</div>
+        </div>
+
+        <div class="ach reveal">
+          <div class="ach-year">2024–26</div>
+          <h3 class="ach-title">Captain — <em>Trinity Women's Squash</em></h3>
+          <div class="ach-meta">Division I varsity · 15-member squad</div>
+        </div>
+
+        <div class="ach reveal">
+          <div class="ach-year">Junior</div>
+          <h3 class="ach-title">U13–U19 <em>European Ranking Leader</em></h3>
+          <div class="ach-meta">Junior career</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Coaching experience -->
+  <section id="coaching" data-screen-label="05 Coaching">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="eyebrow"><span class="num">04</span> Coaching Experience</div>
+        <h2 class="section-title">Where I've <em>coached</em>.</h2>
+      </div>
+
+      <div class="timeline">
+        <div class="role reveal">
+          <div class="role-when">2024</div>
+          <div>
+            <h3 class="role-title">Assistant Pro</h3>
+            <div class="role-org">The Westmoor Club · Nantucket, MA</div>
+            <p class="role-desc">
+              Coached junior camps and clinics for young players developing
+              fundamentals. Delivered private lessons for adult members focused on
+              technique, strategy and match play. Adapted style for players of every
+              level and assisted with American doubles &mdash; structured sessions,
+              supportive environment.
+            </p>
+          </div>
+        </div>
+
+        <div class="role reveal">
+          <div class="role-when">2024</div>
+          <div>
+            <h3 class="role-title">Coach</h3>
+            <div class="role-org">Corner Squash · New York City, NY</div>
+            <p class="role-desc">
+              Coached primarily junior players on technique, movement and match
+              strategy. Led individual and small-group sessions tailored to each
+              player's level and goals. Helped young athletes build confidence,
+              discipline and an understanding of the game through deliberate practice.
+            </p>
+          </div>
+        </div>
+
+        <div class="role reveal">
+          <div class="role-when">2022 — 2026</div>
+          <div>
+            <h3 class="role-title">Team Captain</h3>
+            <div class="role-org">Trinity Women's Squash · Hartford, CT</div>
+            <p class="role-desc">
+              Lead a 15-member Division I varsity team through training, match prep
+              and team development. Helped guide the program to two national titles.
+              Mentor younger teammates, foster team culture, and act as liaison
+              between coaching staff and players.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Coaching philosophy / approach -->
+  <section data-screen-label="06 Approach">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="eyebrow"><span class="num">05</span> Approach</div>
+        <h2 class="section-title">How I <em>coach</em>.</h2>
+      </div>
+
+      <div class="skills-grid" style="margin-top: 56px;">
+        <div class="skill-group reveal">
+          <div class="skill-label"><span class="num">+</span> Junior Development</div>
+          <p style="margin:0; color:var(--ink-2); font-size:15px; line-height:1.6; max-width: 50ch;">
+            Fundamental technique, footwork patterns, and game understanding.
+            Structured drills that turn into match scenarios. Confidence built
+            through small, repeatable wins.
+          </p>
+        </div>
+        <div class="skill-group reveal d1">
+          <div class="skill-label"><span class="num">+</span> Adult Members</div>
+          <p style="margin:0; color:var(--ink-2); font-size:15px; line-height:1.6; max-width: 50ch;">
+            Private lessons focused on technique refinement, tactical awareness,
+            and match play. Plans built around each player's goals — fitness,
+            league results, or just better squash.
+          </p>
+        </div>
+        <div class="skill-group reveal">
+          <div class="skill-label"><span class="num">+</span> Camps &amp; Clinics</div>
+          <p style="margin:0; color:var(--ink-2); font-size:15px; line-height:1.6; max-width: 50ch;">
+            Group sessions that hold attention. Technical clinics, themed days,
+            and competitive tournaments. Fun and structured — both at once.
+          </p>
+        </div>
+        <div class="skill-group reveal d1">
+          <div class="skill-label"><span class="num">+</span> Match Preparation</div>
+          <p style="margin:0; color:var(--ink-2); font-size:15px; line-height:1.6; max-width: 50ch;">
+            Personalized coaching plans combining conditioning, mental preparation,
+            match analysis and performance feedback. Pulled from a decade on the
+            PSA tour and four years of Division I varsity.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section data-screen-label="07 Contact (Squash)">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="eyebrow"><span class="num">06</span> Contact</div>
+      </div>
+
+      <div class="contact-inner">
+        <p class="contact-lead reveal">
+          Looking for a coach, <em>clinic</em>, or pro?<br />
+          Let's get on court.
+        </p>
+
+        <ul class="contact-list reveal d1">
+          <li><span class="k">Email</span><span class="v"><a href="/cdn-cgi/l/email-protection#016269746a767469606f6f60693136313641666c60686d2f626e6c"><span class="__cf_email__" data-cfemail="c7a4afb2acb0b2afa6a9a9a6aff7f0f7f087a0aaa6aeabe9a4a8aa">[email&#160;protected]</span></a></span></li>
+          <li><span class="k">Phone</span><span class="v" style="font-family:var(--serif); font-size:18px;">(959) 221-8527</span></li>
+          <li><span class="k">LinkedIn</span><span class="v"><a href="https://www.linkedin.com/" target="_blank" rel="noopener">linkedin.com/in/hannah-chukwu</a></span></li>
+          <li><span class="k">Languages</span><span class="v" style="font-family:var(--serif); font-size:18px;">Hungarian (Native) · English (Fluent)</span></li>
+          <li><span class="k">Based</span><span class="v" style="font-family:var(--serif); font-size:18px;">Hartford, CT</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div>© 2026 Hannah Chukwu</div>
+    <div id="footMode">Engineer mode · Hartford, CT</div>
+  </div>
+</footer>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+  // ============== Sticky nav ==============
+  const nav = document.getElementById('nav');
+  const onScroll = () => {
+    if (window.scrollY > 8) nav.classList.add('is-stuck');
+    else nav.classList.remove('is-stuck');
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // ============== Reveal on scroll ==============
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
+  const observeReveals = (root) => {
+    root.querySelectorAll('.reveal').forEach(el => {
+      el.classList.remove('in');
+      io.observe(el);
+    });
+  };
+
+  // ============== Mode toggle ==============
+  const toggle = document.getElementById('modeToggle');
+  const pill = document.getElementById('modePill');
+  const buttons = toggle.querySelectorAll('button');
+  const navLinksEl = document.getElementById('navLinks');
+  const footMode = document.getElementById('footMode');
+
+  const linksTech = [
+    ['#work', 'Work'],
+    ['#experience', 'Experience'],
+    ['#skills', 'Skills'],
+    ['#contact', 'Contact'],
+  ];
+  const linksSquash = [
+    ['#achievements', 'Achievements'],
+    ['#coaching', 'Coaching'],
+    ['#contact', 'Contact'],
+  ];
+
+  function renderLinks(mode) {
+    const links = mode === 'squash' ? linksSquash : linksTech;
+    navLinksEl.innerHTML = links.map(([h, l]) => `<a href="${h}">${l}</a>`).join('');
+  }
+
+  function movePill() {
+    const active = toggle.querySelector('button.active');
+    if (!active) return;
+    const r = active.getBoundingClientRect();
+    const tr = toggle.getBoundingClientRect();
+    pill.style.width = r.width + 'px';
+    pill.style.transform = `translateX(${r.left - tr.left - 4}px)`;
+  }
+
+  function setMode(mode, opts = {}) {
+    const { skipScroll = false } = opts;
+    document.body.classList.toggle('mode-squash', mode === 'squash');
+    document.body.classList.toggle('mode-tech', mode === 'tech');
+
+    buttons.forEach(b => {
+      const isActive = b.dataset.mode === mode;
+      b.classList.toggle('active', isActive);
+      b.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    });
+
+    const techView = document.getElementById('view-tech');
+    const squashView = document.getElementById('view-squash');
+    if (mode === 'squash') {
+      techView.classList.remove('active');
+      squashView.classList.add('active');
+    } else {
+      squashView.classList.remove('active');
+      techView.classList.add('active');
+    }
+
+    movePill();
+    renderLinks(mode);
+    footMode.textContent = (mode === 'squash' ? 'Squash mode' : 'Engineer mode') + ' · Hartford, CT';
+
+    // Re-trigger reveals on the visible view
+    requestAnimationFrame(() => {
+      const visible = mode === 'squash' ? squashView : techView;
+      observeReveals(visible);
+      // Hero reveals trigger immediately
+      visible.querySelectorAll('.hero .reveal').forEach(el => el.classList.add('in'));
+      if (mode === 'squash') runKineticName();
+    });
+
+    localStorage.setItem('hannah-mode', mode);
+    if (!skipScroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  buttons.forEach(b => {
+    b.addEventListener('click', () => setMode(b.dataset.mode));
+  });
+  window.addEventListener('resize', movePill);
+
+  // ============== Kinetic name (squash hero) ==============
+  function runKineticName() {
+    const el = document.getElementById('kineticName');
+    if (!el || el.dataset.split === '1') return;
+    el.dataset.split = '1';
+    const text = 'Hannah Chukwu';
+    el.innerHTML = text.split(' ').map((word, wi) => {
+      const chars = word.split('').map((c, ci) => {
+        const delay = (wi * 0.18 + ci * 0.04).toFixed(2);
+        return `<span class="ch" style="animation-delay:${delay}s">${c}</span>`;
+      }).join('');
+      return `<span class="word">${chars}</span>`;
+    }).join(' <span class="word">&nbsp;</span> ');
+  }
+
+  // ============== Init ==============
+  const saved = localStorage.getItem('hannah-mode') || 'tech';
+  // initial render of links + position
+  renderLinks(saved);
+  // delay setMode slightly so layout is measured
+  requestAnimationFrame(() => {
+    setMode(saved, { skipScroll: true });
+    // initial hero reveals
+    const visible = document.getElementById(saved === 'squash' ? 'view-squash' : 'view-tech');
+    visible.querySelectorAll('.hero .reveal').forEach(el => el.classList.add('in'));
+    observeReveals(visible);
+  });
+</script>
+
+</body>
+</html>
